@@ -18,7 +18,7 @@ Conta ativa e MFA verificado são obrigatórios no banco. Admin e Projetos leem 
 2. Criar a primeira conta por convite administrativo pelo procedimento do ASAS HUB, vincular perfil ativo e cadastrar um autenticador TOTP. A Central suporta verificação de um fator já cadastrado.
 3. Preencher `captacao/config.js` com URL e chave publicável do ambiente. Este arquivo é o modelo de configuração pública. Chaves administrativas não pertencem ao frontend.
 4. Servir apenas `captacao/` em uma hospedagem estática HTTPS segregada. Usar acesso privado no ambiente de homologação. Configurar cabeçalho `X-Robots-Tag: noindex, nofollow`, CSP com scripts locais e conexão apenas ao Supabase escolhido, e `Cache-Control: no-store` na entrada e configuração.
-5. Na homologação, testar logins sem fator, perfil inativo, AAL1, AAL2, leitura por papel e gravação proibida para Financeiro/Auditoria. Confirmar inserção, unicidade, auditoria, totais, logout e leitura em celular.
+5. Na homologação, testar logins sem fator, perfil inativo, AAL1, AAL2, leitura por papel e gravação proibida para Financeiro/Auditoria. Confirmar inserção, unicidade, auditoria, totais, logout e leitura em celular. Aplicar também a migração `20261209130000_captacao_radar.sql` e testar a criação de uma fonte e de um edital pela seção Radar de Editais. Entrar com outra conta autorizada para confirmar que os mesmos registros aparecem.
 6. Após homologação, adicionar o domínio à hospedagem de produção e copiar o CNAME fornecido pelo provedor para o registro `captacao` na zona de `redeasas.org.br`. Aguardar DNS e emissão TLS antes de ativar o redirecionamento HTTP→HTTPS e incluir o link no rodapé. O destino CNAME depende da hospedagem escolhida.
 
 ## Operação e evolução
@@ -29,4 +29,4 @@ Usar o pipeline de hospedagem com revisão da branch e implantação de homologa
 
 Esta entrega não adiciona fornecedor pago. Os valores mensais de banco, backups, hospedagem e domínio variam com o plano escolhido. Produção depende de homologação com MFA, acesso a DNS/hospedagem e definição da política operacional de backup.
 
-Depois da fundação, priorizar radar, fontes e agenda com verificação de execução antes de habilitar notificações. Em seguida vêm IA com citações e revisão humana, gestão financeira com conciliação, prestação de contas e publicação por aprovação. Nenhuma integração de cobrança, processamento de documentos ou envio foi ativada pela Central.
+O Radar compartilhado está implementado no código para cadastro manual e consulta. A prévia local usa armazenamento do navegador e seus dados de teste ficam separados dos dados compartilhados. As próximas entregas incluem monitoramento automático de fontes, agenda, IA com citações e revisão humana, gestão financeira com conciliação, prestação de contas e publicação por aprovação.
