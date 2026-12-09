@@ -1,5 +1,6 @@
 import { config } from "./config.js";
 import { sumCents, formatBrl } from "./money.mjs";
+import { mountSharedRadar } from "./radar.mjs";
 
 const get = id => document.getElementById(id);
 get("radar-preview").hidden = !["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
@@ -100,6 +101,16 @@ bind("mfa", async ({ code }) => {
     get("mfa").hidden = true;
     get("dashboard").hidden = false;
     get("create").hidden = !writer;
+    const panel = get("shared-radar");
+    const loadRadar = async () => {
+      if (!panel.open) return;
+      panel.removeEventListener("toggle", loadRadar);
+      const container = get("shared-radar-content");
+      container.textContent = "Carregando Radar…";
+      try { await mountSharedRadar(container, request, writer); }
+      catch { container.textContent = "Radar indisponível. Confira a migração e reabra este painel para tentar novamente."; panel.addEventListener("toggle", loadRadar); }
+    };
+    panel.addEventListener("toggle", loadRadar);
     status("");
   } catch (error) { clear(); throw error; }
 });

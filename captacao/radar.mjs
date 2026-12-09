@@ -3,16 +3,42 @@ import { officialUrl, filterRows } from "./radar-data.mjs";
 const get = id => document.getElementById(id);
 const areas = ["Educação", "Esporte", "Cultura", "Tecnologia", "Assistência social", "Infraestrutura", "Outra"];
 const key = "asas-radar-preview-v1";
-if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+if (get("radar") && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
   try { start(); } catch { get("notice").textContent = "Não foi possível abrir os dados locais do Radar."; }
 }
 
-function start() {
-  let data = JSON.parse(localStorage.getItem(key) ?? '{"sources":[],"opportunities":[]}');
-  const save = (list, row) => {
+export async function mountSharedRadar(container, request, writer) {
+  const response = await fetch("./radar.html");
+  if (!response.ok) throw new Error("Não foi possível carregar o Radar.");
+  const template = new DOMParser().parseFromString(await response.text(), "text/html");
+  const notice = template.getElementById("notice");
+  notice.textContent = "";
+  container.replaceChildren(notice, template.getElementById("radar"));
+  get("radar-mode").textContent = "Radar compartilhado · Acompanhamento manual";
+  async function load(table) {
+    const rows = [];
+    for (let offset = 0; ; offset += 100) {
+      const page = await request("/rest/v1/asas_radar_" + table + "?select=*&order=url&limit=100&offset=" + offset);
+      rows.push(...page);
+      if (page.length < 100) return rows;
+    }
+  }
+  const [sources, opportunities] = await Promise.all([load("sources"), load("opportunities")]);
+  start({ sources, opportunities }, writer, (list, row) =>
+    request("/rest/v1/asas_radar_" + list, { method: "POST", body: row, headers: { Prefer: "return=minimal" } }));
+}
+
+function start(initialData, writer = true, persist) {
+  let data = initialData ?? JSON.parse(localStorage.getItem(key) ?? '{"sources":[],"opportunities":[]}');
+  const save = async (list, row) => {
     const next = { ...data, [list]: [...data[list], row] };
-    localStorage.setItem(key, JSON.stringify(next));
-    data = next;
+    if (persist) {
+      await persist(list, row);
+      data = { ...data, [list]: [...data[list], row] };
+    } else {
+      localStorage.setItem(key, JSON.stringify(next));
+      data = next;
+    }
   };
   const options = (select, entries) => select.replaceChildren(...entries.map(([value, label]) => new Option(label, value)));
   const areaOptions = areas.map(area => [area, area]);
@@ -45,9 +71,13 @@ function start() {
     });
   }
   for (const [id, list] of [["source", "sources"], ["opportunity", "opportunities"]]) {
-    get(id).addEventListener("submit", event => {
+    get(id).hidden = !writer;
+    get(id).addEventListener("submit", async event => {
       event.preventDefault();
       const form = event.currentTarget;
+      const button = form.querySelector("button");
+      if (!writer || button.disabled) return;
+      button.disabled = true;
       try {
         const row = Object.fromEntries(new FormData(form));
         row.name = row.name.trim();
@@ -57,11 +87,12 @@ function start() {
         if (id === "opportunity" && (!areas.includes(row.area) || !data.sources.some(item => item.url === row.source))) {
           throw new Error("Selecione uma área e uma fonte cadastrada.");
         }
-        save(list, row);
+        await save(list, row);
         form.reset();
         render();
-        get("notice").textContent = "Registro salvo neste navegador.";
+        get("notice").textContent = persist ? "Registro salvo no Radar compartilhado." : "Registro salvo neste navegador.";
       } catch (error) { get("notice").textContent = error.message; }
+      finally { button.disabled = false; }
     });
   }
   for (const id of ["area", "deadline"]) get(id).addEventListener("change", render);
