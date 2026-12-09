@@ -31,7 +31,7 @@ function clear() {
 async function refresh() {
   const rows = [];
   for (let offset = 0; ; offset += 100) {
-    const page = await request("/rest/v1/asas_captacao_projects?select=name,target_brl,source,updated_at, id&order=id&limit=100&offset=".replace(" ", "") + offset);
+    const page = await request("/rest/v1/asas_captacao_projects?select=name,target_brl,source,updated_at,id&order=id&limit=100&offset=" + offset);
     rows.push(...page);
     if (page.length < 100) break;
   }
