@@ -8,7 +8,7 @@ h2 { font-size:1.15rem; margin-top:0; }
 form,.card,article { background:var(--surface); padding:1.25rem; border-radius:.75rem; margin-block:1rem; }
 form { max-width:34rem; }
 label { display:block; margin-bottom:1rem; }
-input { width:100%; display:block; font:inherit; padding:.65rem; border:1px solid #71819a; border-radius:.4rem; }
+input,select { width:100%; display:block; font:inherit; padding:.65rem; border:1px solid #71819a; border-radius:.4rem; }
 button { font:inherit; font-weight:650; background:#ffcb50; color:#122747; padding:.6rem 1rem; border:0; border-radius:.45rem; cursor:pointer; }
 button:disabled { opacity:.65; cursor:wait; }
 :focus-visible { outline:3px solid #137bd1; outline-offset:3px; }

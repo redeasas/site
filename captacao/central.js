@@ -2,6 +2,7 @@ import { config } from "./config.js";
 import { sumCents, formatBrl } from "./money.mjs";
 
 const get = id => document.getElementById(id);
+get("radar-preview").hidden = !["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
 const status = message => { get("status").textContent = message; };
 let token, factor;
 const endpoint = config?.url?.match(/^https:\/\/[a-z0-9]+\.supabase\.co$/)?.[0];
