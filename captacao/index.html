@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Central de Captação | Rede ASAS Brasil</title>
+  <link rel="stylesheet" href="central.css">
+  <script type="module" src="central.js"></script>
+</head>
+<body>
+  <header><strong>Rede ASAS Brasil</strong><button id="logout" hidden>Sair</button></header>
+  <main>
+    <h1>Central de Captação</h1>
+    <p id="status" role="status"></p>
+    <form id="login" hidden>
+      <h2>Acesso da equipe</h2>
+      <label>E-mail <input name="email" type="email" autocomplete="username" required></label>
+      <label>Senha <input name="password" type="password" autocomplete="current-password" required></label>
+      <button>Entrar</button>
+    </form>
+    <form id="mfa" hidden>
+      <h2>Verificação em duas etapas</h2>
+      <label>Código do autenticador <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required></label>
+      <button>Verificar</button>
+    </form>
+    <section id="dashboard" hidden>
+      <div class="metrics">
+        <article><h2>Projetos em planejamento</h2><p id="count"></p></article>
+        <article><h2>Metas indicativas da carteira</h2><p id="total"></p></article>
+      </div>
+      <section class="card">
+        <h2>Banco de projetos</h2>
+        <div id="projects"></div>
+      </section>
+      <form id="create" hidden>
+        <h2>Registrar projeto em planejamento</h2>
+        <label>Nome <input name="name" minlength="3" maxlength="120" required></label>
+        <label>Meta indicativa em reais <input name="target" type="number" min="0" max="999999999999.99" step="0.01" required></label>
+        <label>Fonte da estimativa <input name="source" minlength="3" maxlength="300" required></label>
+        <button>Salvar projeto</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
