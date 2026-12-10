@@ -23,6 +23,8 @@ Conta ativa e MFA verificado são obrigatórios no banco. Admin e Projetos leem 
 
 ## Operação e evolução
 
+Contato institucional da Central: `captacao@redeasas.org.br`. O link na interface abre o aplicativo de e-mail do usuário. A criação da caixa e a validação do recebimento são feitas na hospedagem de e-mail.
+
 Em hospedagem Apache/LiteSpeed com suporte aos módulos correspondentes, o arquivo `captacao/.htaccess` aplica os cabeçalhos e o tipo MIME de JavaScript. Verifique os cabeçalhos no ambiente servido e restrinja `connect-src` ao host Supabase configurado. O arquivo `robots.txt` permite que mecanismos de busca leiam a diretiva `noindex`.
 
 Usar o pipeline de hospedagem com revisão da branch e implantação de homologação antes da produção. Registrar a SHA publicada. Monitorar a disponibilidade HTTPS e erros de autenticação/API. Antes de alteração crítica, exportar backup verificado. Testar sua restauração em ambiente isolado. Para recuar sem perda de dados, republicar a versão anterior da interface e remover o acesso pelas políticas ou privilégios dedicados após revisão administrativa. Manter tabelas e trilha para recuperação.
