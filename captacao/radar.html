@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Radar de Editais | Rede ASAS Brasil</title>
+<link rel="stylesheet" href="central.css">
+<script type="module" src="radar.mjs"></script>
+<header><strong>Rede ASAS Brasil</strong></header>
+<main>
+  <h1>Radar de Editais</h1>
+  <p id="notice" role="status">Disponível apenas na prévia local.</p>
+  <div id="radar" hidden>
+    <p id="radar-mode">Prévia local. Use dados de teste. Os registros ficam neste navegador.</p>
+    <div class="metrics">
+      <form id="source">
+        <h2>Registrar fonte</h2>
+        <label>Nome <input name="name" required maxlength="120"></label>
+        <label>Endereço oficial <input name="url" type="url" required maxlength="500"></label>
+        <button>Salvar fonte</button>
+      </form>
+      <form id="opportunity">
+        <h2>Registrar oportunidade</h2>
+        <label>Título <input name="name" required maxlength="160"></label>
+        <label>Área <select name="area" required></select></label>
+        <label>Prazo <input name="deadline" type="date" required></label>
+        <label>Link oficial <input name="url" type="url" required maxlength="500"></label>
+        <label>Fonte <select name="source" required></select></label>
+        <button>Salvar oportunidade</button>
+      </form>
+    </div>
+    <section class="card"><h2>Fontes cadastradas</h2><div id="sources"></div></section>
+    <section class="card">
+      <h2>Oportunidades</h2>
+      <label>Área <select id="area"></select></label>
+      <label>Prazo <select id="deadline">
+        <option value="">Todos</option><option value="upcoming">Hoje ou futuro</option><option value="past">Prazo passado</option>
+      </select></label>
+      <div id="opportunities"></div>
+    </section>
+  </div>
+</main>
+</html>
